@@ -1,5 +1,8 @@
 import {OpenRouter} from '@openrouter/sdk'
+import { fileURLToPath } from 'url';
 import {configDotenv} from 'dotenv'
+import express from 'express'
+import path from 'path'
 
 const sendMessage = async (message) => {
     configDotenv() // загрузить переменные окружения
@@ -24,20 +27,30 @@ const sendMessage = async (message) => {
     return res
 }
 
-import express from 'express'
 const app = express()
-const port = 3000
+const PORT = 3000
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.json()); 
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
 })
 
-app.get('/api/chat', async (req, res) => {
-    res.send(await sendMessage('расскажи анекдот'))
+app.post('/api/chat', async (req, res) => {
+    const { message } = req.body
+
+    const botRes = await sendMessage(message)
+    res.json({
+        message: botRes
+    })
 })
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+app.listen(PORT, () => {
+  console.log(`Сервер запущен на http://localhost:${PORT}`)
 })
 
 
