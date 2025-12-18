@@ -15,6 +15,29 @@ body {
 }
 
 .container {
-    height: 400px;
+    height: 100%;
+    width: 800px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px
 }
+
+.chat_res {
+    padding: 10px;
+    background-color: #152a3e;
+    border-radius: 8px;
+    width: 100%;
+    height: 400px;
+    overflow-y: auto;
+}
+
+.chat_res p {
+    margin: 10px 0;
+}
+
+
+
 
